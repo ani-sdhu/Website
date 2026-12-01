@@ -410,3 +410,7 @@ body.console-on { padding-bottom: min(40vh, 340px); }
 .certs { max-width: 900px; margin-top: calc(var(--line) * .5); padding-top: var(--line); border-top: 1px solid var(--rule); }
 .certs .table > div { grid-template-columns: 180px minmax(0, 1fr); }
 @media (max-width: 720px) { .certs .table > div { grid-template-columns: 1fr; } }
+/* Two papers in progress: two equal columns. */
+.papers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.paper h3 { min-height: 0; }
+@media (max-width: 1000px) { .papers { grid-template-columns: 1fr; } }

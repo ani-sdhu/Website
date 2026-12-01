@@ -21,7 +21,7 @@ PAGES = [  # (file, menu label, colour key, <title> suffix, description)
     ("index.html",     "home",      "description", "Political Science, University of Georgia",
      "Anitesh Sandhu is a Ph.D. student in Political Science and International Affairs at the University of Georgia. He studies natural gas price volatility and state public service commissions."),
     ("research.html",  "research",  "research",  "Research",
-     "Research by Anitesh Sandhu on natural gas price volatility, state utility commissions, and strategic rhetoric."),
+     "Research by Anitesh Sandhu on natural gas price volatility and state utility commissions."),
     ("projects.html",  "projects",  "projects",  "Projects",
      "Data products by Anitesh Sandhu, including GridTranslate, a crosswalk of U.S. balancing authorities."),
     ("teaching.html",  "teaching",  "teaching",  "Teaching",
@@ -185,14 +185,6 @@ BODY["research.html"] = '''  <main id="main" class="page wrap">
           <div><dt>Question</dt><dd>How do weather surprises move the volatility of natural gas prices?</dd></div>
           <div><dt>Data</dt><dd>Delaware, Florida, Georgia, Maryland, and Ohio, with heating and cooling degree day surprises and daily Henry Hub spot prices.</dd></div>
           <div><dt>Method</dt><dd>EGARCH and EGARCH-X models with weather as an exogenous regressor, and a companion HAR-RV model.</dd></div>
-        </dl>
-      </article>
-      <article class="paper box">
-        <p class="status">In progress</p>
-        <h3>The strategic deployment of rhetoric by states</h3>
-        <dl class="abstract">
-          <div><dt>Question</dt><dd>Does the way states use rhetoric strategically help predict political violence?</dd></div>
-          <div><dt>Presented</dt><dd>Southeast Undergraduate Research Conference, Athens, GA, 2023.</dd></div>
         </dl>
       </article>
     </div>
