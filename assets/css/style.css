@@ -407,3 +407,6 @@ body.console-on { padding-bottom: min(40vh, 340px); }
   .landing { min-height: 0; }
   body { font-size: 11pt; }
 }
+.certs { max-width: 900px; margin-top: calc(var(--line) * .5); padding-top: var(--line); border-top: 1px solid var(--rule); }
+.certs .table > div { grid-template-columns: 180px minmax(0, 1fr); }
+@media (max-width: 720px) { .certs .table > div { grid-template-columns: 1fr; } }

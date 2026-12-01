@@ -186,7 +186,6 @@ BODY["research.html"] = '''  <main id="main" class="page wrap">
         <h3>The strategic deployment of rhetoric by states</h3>
         <dl class="abstract">
           <div><dt>Question</dt><dd>Does the way states use rhetoric strategically help predict political violence?</dd></div>
-          <div><dt>Method</dt><dd>Natural language processing to measure state rhetoric.</dd></div>
           <div><dt>Presented</dt><dd>Southeast Undergraduate Research Conference, Athens, GA, 2023.</dd></div>
         </dl>
       </article>
@@ -257,6 +256,7 @@ BODY["teaching.html"] = '''  <main id="main" class="page wrap">
           <div><dt>Instructor</dt><dd>Dr. Michael Lynch</dd></div>
           <div><dt>Institution</dt><dd>University of Georgia</dd></div>
           <div><dt>What I do</dt><dd>Lead breakout sessions</dd></div>
+          <div><dt>Training</dt><dd>GradTeach Certificate, Center for Teaching and Learning</dd></div>
         </dl>
       </div>
     </article>
@@ -272,10 +272,6 @@ BODY["education.html"] = '''  <main id="main" class="page wrap">
         <div><h2>Ph.D., Political Science and International Affairs</h2><p class="note">University of Georgia, expected 2031</p><p>Methodology track, energy emphasis.</p></div>
       </li>
       <li>
-        <p class="when">2027</p>
-        <div><h2>Certificate in Data Analysis and Policy</h2><p class="note">University of Georgia, expected</p></div>
-      </li>
-      <li>
         <p class="when">2026</p>
         <div><h2>Master of International Policy, Honors</h2><p class="note">University of Georgia</p><p>Capstone: <em>The Impact of Communication on U.S.-Saudi Gas Market Shock and Interaction.</em></p></div>
       </li>
@@ -284,6 +280,14 @@ BODY["education.html"] = '''  <main id="main" class="page wrap">
         <div><h2>B.S., Political Science and International Affairs</h2><p class="note">University of Georgia, <em>cum laude</em></p></div>
       </li>
     </ol>
+
+    <section class="certs" aria-labelledby="h-certs">
+      <h2 class="kicker" id="h-certs">Certificates</h2>
+      <dl class="table">
+        <div><dt>2027, expected</dt><dd>Certificate in Data Analysis and Policy, University of Georgia</dd></div>
+        <div><dt>Teaching</dt><dd>GradTeach Certificate, Center for Teaching and Learning, University of Georgia</dd></div>
+      </dl>
+    </section>
     <p class="more"><a href="files/cv.pdf">Full CV (PDF)</a></p>
   </main>
 '''
