@@ -1,0 +1,228 @@
+% =====================================================================
+%  Curriculum Vitae: Anitesh Sandhu
+%  Style modeled on the classic Trey Hunner resume layout
+%  (uppercase ruled section heads, dates right, indented body).
+%  Compiles with pdflatex; works as-is on Overleaf.
+%
+%  Search for \fillin{ to find the few items still to confirm.
+% =====================================================================
+
+\documentclass[11pt,letterpaper]{article}
+
+% ---------- Page and fonts ------------------------------------------
+\usepackage[margin=0.5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ---------- Placeholder macro ---------------------------------------
+\newcommand{\fillin}[1]{\textcolor{red}{[#1]}}
+% \renewcommand{\fillin}[1]{}   % uncomment to hide leftovers
+
+% ---------- Header --------------------------------------------------
+\newcommand{\name}[1]{{\centering\MakeUppercase{\huge\bfseries #1}\par}}
+\newcommand{\contact}[1]{{\centering #1\par}}
+\newcommand{\sep}{\enspace$\diamond$\enspace}
+
+% ---------- Sections: uppercase bold, full-width rule, indented body -
+\titleformat{\section}
+  {\normalsize\bfseries\MakeUppercase}
+  {}{0pt}{}[\vspace{2pt}\hrule height 0.4pt\vspace{4pt}]
+\titlespacing*{\section}{0pt}{9pt}{2pt}
+
+% Body text under each section is indented, like the original template
+\newenvironment{rSection}{\begin{list}{}{%
+  \setlength{\leftmargin}{1.5em}\setlength{\itemsep}{0pt}%
+  \setlength{\topsep}{0pt}\setlength{\parsep}{0pt}}\item[]}{\end{list}}
+
+% \rSub{Title}{Date}{Subtitle}{Location}: bold title, dates right
+\newcommand{\rSub}[4]{%
+  \textbf{#1}\hfill #2\par
+  \ifx&#3&\else\textit{#3}\hfill\textit{#4}\par\fi}
+
+\newcommand{\gap}{\par\vspace{4pt}}
+
+% \ritem{Text that may wrap}{Date}: date stays on the first line, right side
+\newcommand{\ritem}[2]{\noindent\begin{tabularx}{\linewidth}{@{}X@{\hspace{1.5em}}r@{}}#1 & #2\end{tabularx}\par}
+
+\setlist[itemize]{leftmargin=1.2em, itemsep=0pt, parsep=0pt,
+  topsep=1pt, partopsep=0pt, label=$\cdot$}
+
+% =====================================================================
+\begin{document}
+
+\name{Anitesh Sandhu}
+\vspace{4pt}
+\contact{Ph.D. Student, Political Science \& International Affairs \sep University of Georgia}
+\contact{\href{mailto:as43537@uga.edu}{as43537@uga.edu} \sep Athens, GA}
+
+% ---------- Education -----------------------------------------------
+\section{Education}
+\begin{rSection}
+\rSub{University of Georgia}{Athens, GA}
+     {Ph.D., Political Science \& International Affairs}{2026 -- 2031 (expected)}
+\begin{itemize}
+  \item Methodology Track, Energy Emphasis
+\end{itemize}
+\gap
+\rSub{University of Georgia}{Athens, GA}
+     {Master of International Policy, Honors}{May 2026}
+\begin{itemize}
+  \item Capstone: \textit{The Impact of Communication on U.S.-Saudi Gas Market Shock and Interaction}
+\end{itemize}
+\gap
+\rSub{University of Georgia}{Athens, GA}
+     {B.S., Political Science and International Affairs, \textit{cum laude}}{May 2025}
+\end{rSection}
+
+% ---------- Certifications ------------------------------------------
+\section{Certifications}
+\begin{rSection}
+\textbf{Certificate in Data Analysis and Policy}, University of Georgia \hfill 2027 (expected)\par
+\textbf{GradTeach Certificate}, Center for Teaching and Learning, University of Georgia
+\end{rSection}
+
+% ---------- Research interests --------------------------------------
+\section{Research Interests}
+\begin{rSection}
+Energy economics and policy; natural gas markets and price volatility; public
+utility commission decision-making; strategic rhetoric and political violence;
+text-as-data and quantitative methods.
+\end{rSection}
+
+% ---------- Research in progress ------------------------------------
+\section{Research in Progress}
+\begin{rSection}
+\textbf{Partisanship and decision-making on state public service commissions.}
+Multi-state design comparing elected partisan commissions, appointed commissions
+with party-balance rules, and appointed commissions without them; vote-level
+regression with vote fixed effects to estimate the partisan gap.
+\gap
+\textbf{Weather shocks and natural gas price volatility: a five-state panel.}
+EGARCH and EGARCH-X models for Delaware, Florida, Georgia, Maryland, and Ohio,
+with heating and cooling degree day surprises as exogenous regressors; companion
+HAR-RV adaptation using daily Henry Hub spot prices.
+\gap
+\textbf{The strategic deployment of rhetoric by states.}
+Measures how states use rhetoric strategically and whether that rhetoric helps
+predict political violence.
+\end{rSection}
+
+% ---------- Presentations and reports -------------------------------
+\section{Presentations and Policy Reports}
+\begin{rSection}
+\textit{Conference Presentations}\par\vspace{2pt}
+\ritem{``Strategic Deployment of Rhetoric by States.'' Southeast Undergraduate
+  Research Conference, Athens, GA.}{2023}
+\gap
+\textit{Policy Reports}\par\vspace{2pt}
+\ritem{``V for Voting: An Analysis of Democratic Backsliding in South America.''
+  U.S. Department of State, Foreign Service Institute.}{2024}
+\vspace{2pt}
+\ritem{``DPRK: Forced Labor and Supply Chain Analysis.'' U.S. Department of State,
+  Bureau of East Asian and Pacific Affairs.}{2024}
+\end{rSection}
+
+% ---------- Research experience -------------------------------------
+\section{Research Experience}
+\begin{rSection}
+\rSub{Energy Analyst}{Aug.\ 2025 -- present}
+     {Benson-Bertsch Center for International Trade and Security, University of Georgia}{Athens, GA}
+\begin{itemize}
+  \item Designed the research architecture for a team of 10+ turning large datasets into
+        policy- and consumer-oriented briefs
+  \item Built price forecasting models, plant implementation plans, and other
+        industry-specific analyses
+  \item Author standardized two-page briefs on energy resources (capacity factor,
+        efficiency) for general audiences, built on 2024 EIA data
+  \item Built a residential electrification tracking framework using the EIA State
+        Energy Data System
+  \item Developed R tools for EIA data collection, a pipeline mapping electricity sources
+        for U.S. military installations, and a scraper for state energy legislation
+\end{itemize}
+\end{rSection}
+
+% ---------- Teaching ------------------------------------------------
+\section{Teaching Experience}
+\begin{rSection}
+\rSub{Teaching Assistant, POLS 1101: American Government}{Fall 2026}
+     {University of Georgia, Instructor: Dr.\ Michael Lynch}{Athens, GA}
+\begin{itemize}
+  \item Lead breakout sessions connecting lecture concepts to real-world examples
+\end{itemize}
+\end{rSection}
+
+% ---------- Professional experience ---------------------------------
+\section{Professional Experience}
+\begin{rSection}
+\rSub{CIO and Strategy Consultant}{Jan.\ 2020 -- present}
+     {Scanoleum}{Milpitas, CA}
+\begin{itemize}
+  \item Advise on LNG and oil market risk, export controls, and commercial contracts
+        valued up to \$3M
+  \item Support commercial strategy through market analysis, risk management, and
+        reporting, contributing to over \$400K in sales
+  \item Coordinated generator shipments to support civilian needs during wartime conflict
+\end{itemize}
+\gap
+\rSub{Training Project Engineer}{Feb.\ 2023 -- Dec.\ 2023}
+     {Phronteseas}{Remote}
+\begin{itemize}
+  \item Supported a \$140M project refurbishing 11 land drilling rigs (750--2000 HP)
+        for Kuwait Drilling Company over 11 months
+  \item Led specification gathering, data visualization, and contract review with
+        vendors and global manufacturers (HongHua, National Oilwell)
+\end{itemize}
+\gap
+\rSub{Creation and Technology Lab Manager}{Oct.\ 2022 -- May 2023}
+     {Georgia State University}{Atlanta, GA}
+\begin{itemize}
+  \item Managed technical equipment for campus events and trained students in safe
+        lab use across multiple Atlanta-area campuses
+\end{itemize}
+\end{rSection}
+
+% ---------- Software and data ---------------------------------------
+\section{Software and Data Products}
+\begin{rSection}
+\textbf{Energy and Economic Data Explorer}\par
+Public-facing Dash/Plotly application on Hugging Face Spaces combining EIA and
+FRED data for the center's energy research program.
+\gap
+\textbf{GridTranslate}\par
+Crosswalk table of more than 10,000 entries linking every U.S. balancing authority
+to its NERC Regional Entity and to the counties it serves.
+\end{rSection}
+
+% ---------- Skills --------------------------------------------------
+\section{Skills}
+\begin{rSection}
+\begin{tabularx}{\linewidth}{@{}p{0.16\linewidth}X@{}}
+  \textbf{Programming} & R, Python, JavaScript, HTML, \LaTeX, Quarto \\
+  \textbf{Methods}     & Volatility modeling (EGARCH, HAR-RV), panel regression with fixed
+                         effects, natural language processing, data pipelines and visualization \\
+  \textbf{Data}        & EIA (API v2, SEDS), BEA, Census, FRED, NOAA/NCEI \\
+  \textbf{Software}    & Adobe Creative Suite, Power BI \\
+  \textbf{Languages}   & English (native), Spanish (professional), Hindi (conversational),
+                         Punjabi (conversational) \\
+\end{tabularx}
+\end{rSection}
+
+% ---------- References ----------------------------------------------
+\section{References}
+\begin{rSection}
+Available on request.
+\end{rSection}
+
+\end{document}

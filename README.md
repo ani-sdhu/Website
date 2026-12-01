@@ -19,7 +19,9 @@ pages read fine with JavaScript turned off.
 | `assets/fonts/` | Hubot Sans (SIL Open Font License) and Nimbus Sans (GPL), with licences. |
 | `assets/img/headshot.jpg` | Portrait. |
 | `assets/img/og.png` | Image shown when the link is shared. |
-| `files/cv.pdf` | CV. Replace this file when the CV changes. |
+| `cv/sandhu_cv.tex` | CV source (LaTeX). Edit this, then rebuild the PDF. |
+| `files/cv.pdf` | The CV the site links to. Generated from `cv/sandhu_cv.tex`. |
+| `tools/build_cv.sh` | Compiles the CV and copies it to `files/cv.pdf`. |
 
 ## Editing
 
@@ -27,6 +29,15 @@ Change the text in `tools/build_pages.py`, then rebuild the pages:
 
 ```bash
 python3 tools/build_pages.py
+```
+
+## Updating the CV
+
+Edit `cv/sandhu_cv.tex`, then rebuild the PDF the site links to (needs a LaTeX
+install with pdflatex, or compile on Overleaf and copy the PDF to `files/cv.pdf`):
+
+```bash
+bash tools/build_cv.sh
 ```
 
 ## Previewing locally
