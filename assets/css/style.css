@@ -18,10 +18,16 @@
    1. Fonts
    Two families, both self-hosted so the page renders the same
    everywhere and does not depend on a third-party font service.
-   - Hubot Sans (SIL Open Font License): display. Name, headings,
-     menu, labels. A wide, engineered sans that reads as technical.
-   - Nimbus Sans (GPL): reading. A Helvetica-class grotesque that
-     stays calm in long paragraphs.
+   - Hubot Sans (SIL Open Font License): display, for headlines only
+     (name, page titles, section and entry titles, large figures).
+     A wide, engineered sans that reads as technical. Used sparingly,
+     because a display face at small sizes looks busy.
+   - Nimbus Sans (GPL): everything else, from paragraphs to the menu,
+     labels, dates, and captions. A Helvetica-class grotesque that
+     stays neutral at every size.
+   Hubot's default capital I has small serifs; its stylistic set ss04
+   draws a plain I, which reads more formal, so ss04 is on for all
+   text (Nimbus Sans ignores it).
    Licences are in assets/fonts/.
    --------------------------------------------------------- */
 @font-face { font-family: "Hubot Sans"; src: url("../fonts/hubot-sans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -107,7 +113,7 @@
   color-scheme: light;
   --bg: #ffffff;
   --text: #16181b;
-  --text-2: #5b616b;
+  --text-2: #4f555e;
   --rule: #dfe2e6;
   --tint: #f4f5f7;
   --ink: #16181b;
@@ -119,11 +125,11 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #1b1d20;
-  --text: #e3e5e8;
-  --text-2: #a4aab3;
-  --rule: #363a40;
+  --text: #f1f3f5;
+  --text-2: #c4c9d1;
+  --rule: #3b4047;
   --tint: #24272b;
-  --ink: #c9ccd1;
+  --ink: #d3d6db;
   --accent: #8fb4d6;
 
   --c-description: #8fb4d6; --c-research: #e0a640;  --c-projects: #4fc0c9; --c-teaching: #6cc27a;
@@ -145,6 +151,7 @@ body {
   line-height: 1.6;
   font-size-adjust: 0.525;          /* see section 2 */
   font-kerning: normal;
+  font-feature-settings: "kern", "ss04";   /* plain capital I in Hubot Sans, see section 1 */
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; margin: 0; text-wrap: balance; }
@@ -186,12 +193,12 @@ a:hover { text-decoration-thickness: 2px; }
 .navbar ul::-webkit-scrollbar { display: none; }
 .navbar li a {
   display: block; padding: 14px 12px 12px; white-space: nowrap;
-  font-family: var(--display); font-weight: 500; font-size: var(--step--1); letter-spacing: .02em;
+  font-family: var(--read); font-weight: 400; font-size: var(--step--1); letter-spacing: .01em;
   color: var(--c, var(--text)); text-decoration: none; border-bottom: 2px solid transparent;
 }
 .navbar li:first-child a { padding-left: 0; }
 .navbar li a:hover, .navbar li a[aria-current="page"] { border-bottom-color: currentColor; }
-.navbar li a[aria-current="page"] { font-weight: 600; }
+.navbar li a[aria-current="page"] { font-weight: 700; }
 .navbar a[data-c="description"] { --c: var(--c-description); }
 .navbar a[data-c="research"]    { --c: var(--c-research); }
 .navbar a[data-c="projects"]    { --c: var(--c-projects); }
@@ -202,7 +209,7 @@ a:hover { text-decoration-thickness: 2px; }
 .nav-tools { margin: 0; display: flex; gap: 20px; flex-shrink: 0; }
 .text-btn {
   background: none; border: 0; padding: 6px 0; cursor: pointer;
-  font-family: var(--display); font-size: var(--step--1); color: var(--text-2);
+  font-family: var(--read); font-size: var(--step--1); color: var(--text-2);
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
 }
 .text-btn:hover { color: var(--accent); }
@@ -219,8 +226,8 @@ a:hover { text-decoration-thickness: 2px; }
   display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: calc(var(--line) * 3);
   align-items: center; padding-top: calc(var(--line) * 2); padding-bottom: calc(var(--line) * 2);
 }
-.landing h1 { font-size: var(--step-5); line-height: 1.05; letter-spacing: -.02em; margin-bottom: calc(var(--line) / 2); }
-.landing .role { font-family: var(--display); font-weight: 500; font-size: var(--step-0); color: var(--text-2); margin-bottom: calc(var(--line) * 1.25); }
+.landing h1 { font-size: var(--step-5); line-height: 1.05; letter-spacing: -.03em; margin-bottom: calc(var(--line) / 2); }
+.landing .role { font-family: var(--read); font-weight: 400; font-size: var(--step-0); color: var(--text-2); margin-bottom: calc(var(--line) * 1.25); }
 .br-sm { display: none; }
 .lede { font-size: var(--step-1); line-height: 1.45; max-width: var(--measure); margin-bottom: var(--line); }
 .intro { max-width: var(--measure); color: var(--text-2); margin-bottom: calc(var(--line) * 1.5); }
@@ -230,7 +237,7 @@ a:hover { text-decoration-thickness: 2px; }
 .contact-card { margin: 0; font-size: var(--step--1); }
 .contact-card > div { display: grid; grid-template-columns: 76px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--rule); }
 .contact-card > div:last-child { border-bottom: 1px solid var(--rule); }
-.contact-card dt { font-family: var(--display); font-weight: 500; color: var(--text-2); }
+.contact-card dt { font-family: var(--read); font-weight: 400; color: var(--text-2); }
 .contact-card dd { margin: 0; overflow-wrap: anywhere; }
 
 
@@ -243,25 +250,25 @@ a:hover { text-decoration-thickness: 2px; }
    --------------------------------------------------------- */
 .page { padding-top: calc(var(--line) * 2.5); padding-bottom: calc(var(--line) * 3); }
 .page-head { max-width: 820px; margin-bottom: calc(var(--line) * 2.5); }
-.eyebrow { display: inline-block; font-family: var(--display); font-weight: 600; font-size: var(--step--1); letter-spacing: .08em; text-transform: uppercase; color: var(--sec); margin-bottom: calc(var(--line) / 2); padding-bottom: 6px; border-bottom: 3px solid var(--sec); }
+.eyebrow { display: inline-block; font-family: var(--read); font-weight: 700; font-size: var(--step--1); letter-spacing: .1em; text-transform: uppercase; color: var(--sec); margin-bottom: calc(var(--line) / 2); padding-bottom: 6px; border-bottom: 3px solid var(--sec); }
 h1.eyebrow { font-size: var(--step--1); line-height: 1.6; }
-.page-head h1:not(.eyebrow) { font-size: var(--step-4); line-height: 1.1; letter-spacing: -.02em; margin-bottom: calc(var(--line) * .75); }
+.page-head h1:not(.eyebrow) { font-size: var(--step-4); line-height: 1.1; letter-spacing: -.025em; margin-bottom: calc(var(--line) * .75); }
 .deck { font-size: var(--step-1); line-height: 1.45; color: var(--text-2); max-width: var(--measure); margin: 0; }
 
-.kicker { font-family: var(--display); font-weight: 600; font-size: var(--step--1); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); margin: 0 0 calc(var(--line) / 2); }
-.note { font-family: var(--display); font-weight: 500; font-size: var(--step--1); color: var(--text-2); margin-bottom: calc(var(--line) / 2); }
+.kicker { font-family: var(--read); font-weight: 700; font-size: var(--step--1); letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); margin: 0 0 calc(var(--line) / 2); }
+.note { font-family: var(--read); font-weight: 400; font-size: var(--step--1); color: var(--text-2); margin-bottom: calc(var(--line) / 2); }
 .work-title { font-family: var(--display); font-weight: 600; font-size: var(--step-1); line-height: 1.3; margin-bottom: 4px; }
-.more { margin: var(--line) 0 0; font-family: var(--display); font-size: var(--step--1); }
+.more { margin: var(--line) 0 0; font-family: var(--read); font-size: var(--step--1); }
 
 /* Research: each paper is a card with a structured abstract (question, data, method),
    so a reader can see the design of a project in a few seconds. */
 .papers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--line); margin-bottom: calc(var(--line) * 2.5); }
 .paper { display: flex; flex-direction: column; }
-.paper .status { font-family: var(--display); font-weight: 500; font-size: var(--step--1); color: var(--sec); margin-bottom: calc(var(--line) / 3); }
+.paper .status { font-family: var(--read); font-weight: 700; font-size: var(--step--1); color: var(--sec); margin-bottom: calc(var(--line) / 3); }
 .paper h3 { font-size: var(--step-1); line-height: 1.3; letter-spacing: -.005em; margin-bottom: calc(var(--line) * .75); min-height: calc(4 * 1.3em); }
 .abstract { margin: 0; }
 .abstract > div { padding: 10px 0; border-top: 1px solid var(--rule); }
-.abstract dt { font-family: var(--display); font-weight: 600; font-size: var(--step--1); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); margin-bottom: 2px; }
+.abstract dt { font-family: var(--read); font-weight: 700; font-size: var(--step--1); letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); margin-bottom: 2px; }
 .abstract dd { margin: 0; font-size: var(--step-0); line-height: 1.5; }
 
 .split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: calc(var(--line) * 2.5); margin-bottom: calc(var(--line) * 2.5); }
@@ -287,7 +294,7 @@ h1.eyebrow { font-size: var(--step--1); line-height: 1.6; }
 .table { margin: 0; }
 .table > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 10px 0; border-top: 1px solid var(--rule); }
 .table > div:first-child { border-top: 0; padding-top: 0; }
-.table dt { font-family: var(--display); font-weight: 500; font-size: var(--step--1); line-height: 1.6; padding-top: 2px; color: var(--text-2); }
+.table dt { font-family: var(--read); font-weight: 400; font-size: var(--step--1); line-height: 1.6; padding-top: 2px; color: var(--text-2); }
 .table dd { margin: 0; }
 
 /* Projects and Industry: each item leads with one large figure, so the scale of the
@@ -296,7 +303,7 @@ h1.eyebrow { font-size: var(--step--1); line-height: 1.6; }
 .feature { display: grid; grid-template-columns: 300px minmax(0, var(--measure)); gap: calc(var(--line) * 2); padding-top: calc(var(--line) * 1.5); border-top: 1px solid var(--rule); }
 .figure { margin: 0; }
 .figure .num { display: block; font-family: var(--display); font-weight: 600; font-size: var(--step-5); line-height: 1; letter-spacing: -.02em; color: var(--sec, var(--accent)); }
-.figure .unit { display: block; margin-top: 10px; font-family: var(--display); font-weight: 500; font-size: var(--step--1); color: var(--text-2); max-width: 26ch; }
+.figure .unit { display: block; margin-top: 10px; font-family: var(--read); font-weight: 400; font-size: var(--step--1); color: var(--text-2); max-width: 26ch; }
 .feature h2 { font-size: var(--step-2); line-height: 1.15; margin-bottom: 4px; }
 .feature h2 a { color: inherit; text-decoration-color: var(--rule); }
 .feature h2 a:hover { color: var(--accent); text-decoration-color: currentColor; }
@@ -323,7 +330,7 @@ h1.eyebrow { font-size: var(--step--1); line-height: 1.6; }
 .contact-big { font-family: var(--display); font-weight: 600; font-size: var(--step-2); margin-bottom: calc(var(--line) * 1.5); }
 .contact-table { max-width: 720px; }
 
-.foot { display: flex; justify-content: space-between; gap: 16px; padding-top: var(--line); padding-bottom: var(--line); background: linear-gradient(var(--rule), var(--rule)) top / calc(100% - 64px) 1px no-repeat; font-family: var(--display); font-size: var(--step--1); color: var(--text-2); }
+.foot { display: flex; justify-content: space-between; gap: 16px; padding-top: var(--line); padding-bottom: var(--line); background: linear-gradient(var(--rule), var(--rule)) top / calc(100% - 64px) 1px no-repeat; font-family: var(--read); font-size: var(--step--1); color: var(--text-2); }
 .foot p { margin: 0; }
 
 
