@@ -9,6 +9,12 @@ The pages are written to the repository root (index.html, research.html, ...).
 import sys, os
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+
+# Every CV link carries a short fingerprint of the PDF (files/cv.pdf?v=...), so a new
+# CV gets a new link and browsers and GitHub Pages cannot keep serving an old copy.
+import hashlib
+_cv = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "files", "cv.pdf")
+CV_LINK = "files/cv.pdf?v=" + hashlib.sha256(open(_cv, "rb").read()).hexdigest()[:10] if os.path.exists(_cv) else "files/cv.pdf"
 SITE = "https://ani-sdhu.github.io/Website/"
 
 PAGES = [  # (file, menu label, colour key, <title> suffix, description)
@@ -332,6 +338,7 @@ BODY["contact.html"] = '''  <main id="main" class="page wrap">
 os.makedirs(OUT, exist_ok=True)
 for f, label, c, suffix, desc in PAGES:
     html = head(f, suffix, desc) + '<body class="pg-' + c + '">\n' + menu(f) + "\n" + BODY[f] + FOOT
+    html = html.replace('href="files/cv.pdf"', 'href="' + CV_LINK + '"')
     assert "—" not in html, f + " has an em dash"
     open(os.path.join(OUT, f), "w").write(html)
 print("built", len(PAGES), "pages")
