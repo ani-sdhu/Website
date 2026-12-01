@@ -1,36 +1,33 @@
-# anitesh sandhu: academic website
+# Anitesh Sandhu: academic website
 
-A one-page academic site laid out like an R help page: a documentation strip at
-the top, monospace headings, a two-column "arguments" table for structured
-facts, and a navigation bar across the top. The masthead figure is an
-R Markdown style chunk (code folded under "see the code!"): the author's time since his first semester drawn as a load curve, hours per
-week stacked by what serves them (coursework, methods, teaching, software, research, and the
-milestone "peakers"). Each band links to its section, so the chart doubles as a
-menu.
+A small multi-page site: a home page plus one page each for research, projects,
+teaching, education, industry, and contact. Every page shares a power-line
+drawing across the top and a colour-coded menu; hovering a menu item sends a
+pulse of that colour along the lines.
 
-It is plain HTML and CSS with a small script. There is no build step, and the
-page reads fine with JavaScript turned off.
+It is plain HTML and CSS with a small script. There is no framework, and the
+pages read fine with JavaScript turned off.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `index.html` | All of the text. Edit this to change what the site says. |
-| `assets/css/style.css` | Layout, type, and the light and dark themes. |
-| `assets/js/site.js` | Theme switch, contents menu, and the optional R console. |
+| `index.html`, `research.html`, ... | The pages. These are generated; edit `tools/build_pages.py` instead. |
+| `tools/build_pages.py` | All page text and the shared header, menu, and footer. |
+| `assets/css/style.css` | Layout, colours, and the type scale (documented at the top). |
+| `assets/js/site.js` | Power line, theme switch, and the optional R console. |
+| `assets/fonts/` | Hubot Sans (SIL Open Font License) and Nimbus Sans (GPL), with licences. |
 | `assets/img/headshot.jpg` | Portrait. |
+| `assets/img/og.png` | Image shown when the link is shared. |
 | `files/cv.pdf` | CV. Replace this file when the CV changes. |
 
 ## Editing
 
-Open `index.html` and change the text. Each section is a `<section>` with an
-`id`. If you add or remove a section, also update the list inside
-`<nav class="navbar">` and, if it has a band, the chart legend next to the photo.
+Change the text in `tools/build_pages.py`, then rebuild the pages:
 
-The curve is the `load()` function near the top of the figure code in
-`assets/js/site.js`, with `t` in decimal years. The same function is printed as
-R in the code block in `index.html`. If you move a milestone or change a band,
-change it in both places. Milestone labels are the `NOTES` list.
+```bash
+python3 tools/build_pages.py
+```
 
 ## Previewing locally
 
@@ -39,6 +36,7 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
 
 ## Publishing on GitHub Pages
 
